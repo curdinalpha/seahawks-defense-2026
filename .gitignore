@@ -1,0 +1,8 @@
+node_modules/
+*.pyc
+claim-description.txt
+claim_tx.py
+publish.sh
+x-post.txt
+STATUS.md
+*.zip

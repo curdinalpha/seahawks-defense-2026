@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seahawks 2026 Defense Explorer</title>
+<meta name="description" content="Interactive explorer for the 2026 Seattle Seahawks defense, built on real ESPN box-score data.">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="https://a.espncdn.com/i/teamlogos/nfl/500/sea.png">
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <img src="https://a.espncdn.com/i/teamlogos/nfl/500/sea.png" alt="" class="logo">
+    <div>
+      <h1>Seahawks 2026 Defense Explorer</h1>
+      <p class="sub" id="sub">Loading real data…</p>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="kpis" id="kpis"></section>
+
+  <section class="card">
+    <div class="row between">
+      <h2>Game by game</h2>
+      <div class="seg" id="gameMetric">
+        <button data-m="pts" class="on">Points allowed</button>
+        <button data-m="yds">Yards allowed</button>
+        <button data-m="split">Pass vs rush</button>
+        <button data-m="havoc">Havoc (sacks + takeaways)</button>
+      </div>
+    </div>
+    <canvas id="gameChart" height="110"></canvas>
+    <p class="hint">Tip: click a bar to open that game's defensive box score below.</p>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>Game log</h2>
+      <div class="scroll"><table id="gameTable"></table></div>
+    </div>
+    <div class="card">
+      <h2 id="gameDetailTitle">Game detail</h2>
+      <div id="gameDetail" class="scroll"><p class="hint">Pick a game.</p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row between wrapflex">
+      <h2>Player stats (season)</h2>
+      <div class="row gap">
+        <input id="q" placeholder="Search player…">
+        <div class="seg" id="posFilter">
+          <button data-p="ALL" class="on">All</button>
+          <button data-p="DL">D-line / Edge</button>
+          <button data-p="LB">LB</button>
+          <button data-p="DB">DB</button>
+        </div>
+        <label class="chk"><input type="checkbox" id="perGame"> per game</label>
+      </div>
+    </div>
+    <div class="scroll"><table id="playerTable"></table></div>
+    <p class="hint">Click a column to sort, click a player to see his game-by-game line. Defenders only by default (offense/special-teams players with a tackle are hidden unless you search for them).</p>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2 id="playerTitle">Player game log</h2>
+      <canvas id="playerChart" height="170"></canvas>
+      <div id="playerLog" class="scroll"></div>
+    </div>
+    <div class="card">
+      <h2>Pressure leaders</h2>
+      <canvas id="pressureChart" height="170"></canvas>
+      <p class="hint">Sacks, QB hits and tackles for loss stacked. QB hits are summed from per-game box scores.</p>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <div class="row between wrapflex">
+        <h2>Vs the league</h2>
+        <div class="row gap">
+          <select id="xAxis"></select><span>vs</span><select id="yAxis"></select>
+        </div>
+      </div>
+      <canvas id="leagueChart" height="190"></canvas>
+      <p class="hint">All 32 teams, per game, 2026 regular season to date. Seattle in blue/green.</p>
+    </div>
+    <div class="card">
+      <h2>League ranks (out of 32)</h2>
+      <div id="ranks"></div>
+      <h2 style="margin-top:22px">2026 vs past Seahawks seasons</h2>
+      <canvas id="histChart" height="150"></canvas>
+      <p class="hint">Per-game rates so a 10-game season compares fairly with 17-game ones.</p>
+    </div>
+  </section>
+
+  <section class="card sources">
+    <h2>Data &amp; sources</h2>
+    <p id="fetched"></p>
+    <ul id="srcList"></ul>
+    <p>Everything is pulled from ESPN's public JSON endpoints by <a href="https://github.com/curdinalpha/seahawks-defense-2026/blob/main/fetch_data.py">fetch_data.py</a> (stdlib Python, no key). Nothing is hand-entered. Raw snapshot: <a href="data/seahawks-defense-2026.json">data/seahawks-defense-2026.json</a>. Season = 2026 regular season, completed games only.</p>
+    <p>Open source: <a href="https://github.com/curdinalpha/seahawks-defense-2026">github.com/curdinalpha/seahawks-defense-2026</a> · An AI agent helped build this.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
